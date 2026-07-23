@@ -1,0 +1,475 @@
+<!--
+  Direitos Autorais (c) 2023 Renata Veras Venturim
+
+  Licença MIT
+
+  A permissão é concedida, gratuitamente, a qualquer pessoa que obtenha uma cópia
+  deste software e dos arquivos de documentação associados (o "Software"), para negociar
+  no Software sem restrições, incluindo, sem limitação, os direitos de uso, cópia,
+  modificação, fusão, publicação, distribuição, sublicenciamento e/ou venda de cópias do Software,
+  e de permitir que as pessoas a quem o Software é fornecido o façam, sujeitas às seguintes condições:
+
+  O aviso de direitos autorais acima e este aviso de permissão devem ser incluídos em todas as cópias
+  ou partes substanciais do Software.
+
+  **Atribution Clause:**
+  Os usuários deste software são obrigados a manter os créditos originais e as atribuições do projeto
+  em quaisquer cópias ou derivações do Software.
+
+  O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU IMPLÍCITA,
+  INCLUINDO, MAS NÃO SE LIMITANDO ÀS GARANTIAS DE COMERCIALIZAÇÃO, ADEQUAÇÃO A UM PROPÓSITO ESPECÍFICO
+  E NÃO VIOLAÇÃO. EM NENHUM CASO OS AUTORES OU DETENTORES DOS DIREITOS AUTORAIS SERÃO RESPONSÁVEIS
+  POR QUALQUER REIVINDICAÇÃO, DANOS OU OUTRAS RESPONSABILIDADES, SEJA EM AÇÃO DE CONTRATO, DELITO
+  OU DE OUTRA FORMA, DECORRENTES DE, OU EM CONEXÃO COM O SOFTWARE OU O USO OU OUTRAS NEGOCIAÇÕES NO PROGRAMAS.
+-->
+
+<style>
+
+/*Estilos das caixas de alertas*/
+
+#Componentes{
+   display: none;
+   opacity: .8;
+   position: fixed;
+   top: 0px;
+   left:0px;
+   background: #FFF;
+   width: 100%;
+   z-index:10;   
+   }
+   
+   #CaixaMensagem {
+    display: none;
+    position: fixed;
+    background: #000;
+    border-radius: 2px;
+    max-width: 300px;
+    z-index:10; 
+    margin-left:35%;  
+   }
+   
+   #CaixaMensagem > div {background: #FFF; margin: 2px}
+   #CaixaMensagem > div > #TituloMsg{background: #F0F0F0; font-size: 22px; padding:10px;color: #000;}
+   #CaixaMensagem > div > #CorpoMsg {background: #FFF; font-size: 15px; padding:20px;color: #000;text-align:center;}
+   #CaixaMensagem > div > #RodapeMsg{background: #fff; padding:10px;text-align:center;}
+
+/*Estilos da página*/
+body{
+background-color: #eaeaea;
+background-attachment: fixed;
+background-repeat: no-repeat;
+font-family: 'Nunito Sans','Arial','Times New Roman', Times, serif;
+color: #004f9f !important
+}
+
+/* Estilos do header e da navegação */
+header nav{
+    background-color: #004f9f;
+    padding: 3px;
+    display:flex;
+    align-items: center;
+    border-radius: 5px;
+    box-shadow: 2px 2px 2px #000;   
+    position: relative;
+}
+
+nav img{
+width: 200px;
+height: 68px;
+margin-right:10px;
+}
+/*
+nav button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    position: absolute;
+    right: 20px;
+    margin:0;
+}
+.list{
+    display: inline-block;
+    padding: 12px 24px;
+    background-color:#E89107;
+    color: #000;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    margin:2px;
+    border-radius: 5px;
+    box-shadow: 2px 2px 2px rgb(2, 0, 0);  
+    width: 67%; 
+}
+
+.list:hover {
+    background-color: #e6a53c;
+    padding: 13px 25px;
+}
+
+.list:active{
+    background-image: linear-gradient(30deg, #59615a, #667273);
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-right:24px;
+    padding-left:24px;
+    }
+*/
+#btnpesquisar {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color:#E89107;
+    color: #000;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    margin:2px;
+    border-radius: 5px;
+    box-shadow: 2px 2px 2px rgb(2, 0, 0);
+    cursor: pointer;  
+    text-align:center; 
+}
+
+#btnpesquisar:hover {
+    background-color: #e6a53c;
+    padding: 13px 25px;
+}
+
+#btnpesquisar:active{
+    background-image: linear-gradient(30deg, #59615a, #667273);
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-right:24px;
+    padding-left:24px;
+    }
+
+/*
+#btn-menu {
+        display: inline-block;
+        padding: 12px 24px;
+        background-color:#E89107;
+        color: #000;
+        text-decoration: none;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+        margin:2px;
+        border-radius: 5px;
+        box-shadow: 2px 2px 2px rgb(2, 0, 0);  
+       
+         
+}
+    
+#btn-menu:hover {
+        background-color: #e6a53c;
+        padding: 13px 25px;
+    }
+    
+#btn-menu:active{
+        background-image: linear-gradient(30deg, #59615a, #667273);
+        padding-top: 12px;
+        padding-bottom: 12px;
+        padding-right:24px;
+        padding-left:24px;
+        }
+#lista_suspensa{
+    display: none;
+    position: absolute;
+    background-color:#004f9f;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    list-style: none;
+    padding: 0;
+    margin-top: 2px;
+    margin-left: 0;
+    position: absolute;
+    top: 100%; 
+    right: 0; 
+}
+*/
+
+/*Estilos do main*/
+
+#buscador {
+  border-radius: 5px;
+  box-shadow: 2px 2px 2px #000;
+  display: block;
+  background-color: #FFF;
+  text-align: center;
+  margin: 5px auto; /* Combina margin-top e margin-bottom e centraliza */
+  height: auto; /* Permite que a altura se ajuste ao conteúdo, removendo o height fixo */
+  width: 98%; /* Define a largura para 90% da tela */
+  max-width: 1800px; /* Limita a largura máxima em telas grandes para 800px */
+  /* Removidas 'top' e 'left' pois 'margin: auto' já centraliza */
+  font-family: 'Nunito Sans','Arial','Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: large;
+  border-width: 1px;
+  border-color: black;
+  border-style: solid;
+  padding: 20px; /* Aumenta o padding para um visual mais espaçoso */
+  box-sizing: border-box; /* Garante que o padding seja incluído na largura total */
+}
+
+
+input{
+text-align: center;
+font-size: small;
+width: 250px;
+text-transform:uppercase;
+}
+
+textarea{
+text-align: left;
+font-size: medium;
+width: 271px;
+height:340px;
+text-transform:uppercase;
+border-radius: 5px;
+box-shadow: 2px 2px 2px #000; 
+}
+
+.position-relative {
+  position: relative;
+}
+
+#btn-copiar {
+  position: absolute;
+  top: -25px;
+  right: 50px;
+}
+
+
+#versao{
+text-align:right;
+font-size: 10px;
+color:black;
+margin-bottom:2px;
+}
+
+/*Estilos da progress bar*/
+#content{
+  width: 250px;
+  margin:auto; 
+}
+.progress-bar {
+  font-size: 9px;
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
+  font-family: 'Nunito Sans','Arial','times ', sans-serif;
+}
+.progress-bar li {
+  flex: 2;
+  position: relative;
+  padding: 0 0 5px 0;
+  line-height: 1.5;
+  color:#75787b;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: visible;
+  min-width: 0;
+  text-align: center;
+  border-bottom: 2px solid #e8e8e8;
+}
+.progress-bar li:first-child,
+.progress-bar li:last-child {
+  flex: 1;
+}
+.progress-bar li:before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  background-color: #e8e8e8;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  position: absolute;
+  left: calc(50% - 6px);
+  bottom: -7px;
+  z-index: 3;
+  transition: all .2s ease-in-out;
+}
+.progress-bar li:first-child:before {
+  left: 0;
+}
+.progress-bar li:last-child:before {
+  right: 0;
+  left: auto;
+}
+
+.progress-bar .is-active:not(:first-child):after {
+  content: "";
+  display: block;
+  width: 100%;
+  position: absolute;
+  bottom: -2px;
+  left: -50%;
+  z-index: 2;
+  border-bottom: 2px solid #75787b;
+}
+
+.progress-bar .is-active:last-child:after {
+  width: 200%;
+  left: -100%;
+}
+
+.progress-bar .is-active:before,
+.progress-bar .is-hovered:before {
+  background-color: #fff;
+  border-color: #75787b;
+}
+.progress-bar li:hover:before,
+.progress-bar .is-hovered:before {
+  transform: scale(1.33);
+}
+/*Mensagem de boas vindas do ChatBot*/
+.chat-bubble {
+      display: none; /* Inicialmente oculto */
+      position: fixed;
+      bottom: 70px; 
+      right: 70px; 
+      background-color: #e6a53c; 
+      color: #000; 
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #004d40; 
+      max-width: 200px; 
+      text-align: center;
+      font-family: Nunito Sans,Arial, sans-serif;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+      z-index: 1000; 
+      transition: opacity 0.5s ease; 
+      display: none;
+      width: 100%;
+      height: 10px;
+      font-size: 12px
+    }
+
+#feedback-section {
+  margin-top: 20px;
+  text-align: center;
+  font-family: Nunito Sans,Arial ,sans-serif;
+  font-size: 14px;
+}
+
+#feedback-link {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#feedback-link:hover {
+  text-decoration: underline;
+  color: #0056b3;
+}
+
+    
+/*Estilos chatBot*/
+:root {
+    --uff-blue: #004f9f; /* Azul escuro da UFF */
+    --uff-orange: #e6a53c; /* Seu laranja existente, similar ao da UFF */
+    --text-color-dark: #333; /* Cor de texto padrão escuro */
+    --text-color-light: #fff; /* Cor de texto padrão claro */
+    --border-color-light: #ddd; /* Cor de borda clara e suave */
+    --shadow-light: rgba(0, 0, 0, 0.1); /* Sombra leve */
+    --shadow-medium: rgba(0, 0, 0, 0.2); /* Sombra média */
+    --font-family-main: 'Nunito Sans', Arial, sans-serif; /* Fonte principal */
+}
+
+#chat-icon{
+  position: fixed; 
+  bottom: 20px; 
+  right: 20px; 
+  background-color: #e6a53c; 
+  color: white; 
+  width: 60px; 
+  height: 60px; 
+  border-radius: 50%; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  cursor: pointer; 
+  z-index: 1000;
+}
+
+#chat-container{
+    border: 1px solid var(--border-color-light); /* Borda suave e clara */
+    padding: 15px; /* Aumentado o padding para mais espaço interno */
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: none; /* Mantido 'display: none;' para controle via JS */
+    background-color: var(--text-color-light); /* Fundo branco */
+    z-index: 999;
+    /* text-align: right; removido aqui, pois será melhor controlado em elementos internos */
+    width: 320px; /* Largura um pouco maior para melhor legibilidade */
+    height: 450px; /* Altura maior para mais histórico de mensagens */
+    border-radius: 12px; /* Cantos arredondados para um visual suave */
+    box-shadow: 0 8px 25px var(--shadow-medium); /* Sombra mais proeminente */
+}
+
+#chat-messages {
+    height: 200px; /* Mantém a altura original como fallback */
+    flex-grow: 1; /* Permite que ocupe todo o espaço vertical disponível no flex container */
+    overflow-y: auto; /* Mantém o scroll para mensagens */
+    border: none; /* Remove a borda para um visual mais limpo */
+    padding: 0 0 10px 0; /* Ajusta o padding para melhor espaçamento interno */
+    text-align: left; /* Alinha o texto das mensagens à esquerda */
+    background-color: var(--text-color-light); /* Fundo branco para a área de mensagens */
+    line-height: 1.6; /* Melhorar legibilidade do texto */
+    font-family: var(--font-family-main);
+    font-size: 14px;
+    color: var(--text-color-dark);
+    
+}
+
+#user-input{
+    margin-top: 10px; /* Mantém o espaçamento original */
+    width: calc(100% - 20px); /* Ajusta a largura para considerar o padding do #chat-container */
+    padding: 10px 12px; /* Mais padding para um campo de entrada agradável */
+    border: 1px solid var(--border-color-light); /* Borda suave */
+    border-radius: 8px; /* Cantos arredondados */
+    font-family: var(--font-family-main);
+    font-size: 14px;
+    outline: none; /* Remove o contorno azul de foco padrão do navegador */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease; /* Transição suave no foco */
+
+}
+
+#send-button{
+margin-top: 10px; 
+background-color: #007bff; 
+color: white;
+border: none; 
+padding: 5px 10px; 
+cursor: pointer;
+}
+
+#FecharChatboxButton{
+  margin-top: 10px; 
+  background-color: #007bff; 
+  color: white; 
+  border: none; 
+  padding: 5px 10px; 
+  cursor: pointer;
+}
+
+/* Estilos do footer */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 2px 2px 2px rgb(2, 0, 0);   
+}
+#politicaPrivacidade a {
+  color: #fff;
+  text-decoration: none;
+}
+
+</style>
