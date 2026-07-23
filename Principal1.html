@@ -1,0 +1,192 @@
+<!--
+  Direitos Autorais (c) 2023 Renata Veras Venturim
+
+  Licença MIT
+
+  A permissão é concedida, gratuitamente, a qualquer pessoa que obtenha uma cópia
+  deste software e dos arquivos de documentação associados (o "Software"), para negociar
+  no Software sem restrições, incluindo, sem limitação, os direitos de uso, cópia,
+  modificação, fusão, publicação, distribuição, sublicenciamento e/ou venda de cópias do Software,
+  e de permitir que as pessoas a quem o Software é fornecido o façam, sujeitas às seguintes condições:
+
+  O aviso de direitos autorais acima e este aviso de permissão devem ser incluídos em todas as cópias
+  ou partes substanciais do Software.
+
+  **Atribution Clause:**
+  Os usuários deste software são obrigados a manter os créditos originais e as atribuições do projeto
+  em quaisquer cópias ou derivações do Software.
+
+  O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU IMPLÍCITA,
+  INCLUINDO, MAS NÃO SE LIMITANDO ÀS GARANTIAS DE COMERCIALIZAÇÃO, ADEQUAÇÃO A UM PROPÓSITO ESPECÍFICO
+  E NÃO VIOLAÇÃO. EM NENHUM CASO OS AUTORES OU DETENTORES DOS DIREITOS AUTORAIS SERÃO RESPONSÁVEIS
+  POR QUALQUER REIVINDICAÇÃO, DANOS OU OUTRAS RESPONSABILIDADES, SEJA EM AÇÃO DE CONTRATO, DELITO
+  OU DE OUTRA FORMA, DECORRENTES DE, OU EM CONEXÃO COM O SOFTWARE OU O USO OU OUTRAS NEGOCIAÇÕES NO PROGRAMAS.
+  atualizado
+-->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <!--sÃO IGNORADOS DENTRO DO APP SCRIPT:
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="description" content="Site do setor PROPPI da Universidade Federal Fluminense - UFF">
+    <link rel="shortcut icon" href="faviconuff.ico" type="image/x-icon">
+    <title>Situação de Empenho</title>-->
+
+         <base target="_top">  
+
+     <?!=Chamar("Estilo1") ?>  
+
+</head>
+<body>
+    <div id = "Componentes"></div>
+    <div id = "CaixaMensagem">
+    <div>
+      <div id = "TituloMsg"></div>
+      <div id = "CorpoMsg"></div>
+      <div id = "RodapeMsg"></div>
+    </div>
+    </div>
+   
+    <header>
+        <nav> 
+            <img src="https://github.com/RenataVerasVenturim/Interface_usuario/blob/main/logo.png?raw=true" alt="logo uff">
+<!--
+            <button id="btn-menu" aria-label="Abrir menu">
+            <svg width="24" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1.96317 2.13703H30.6939C31.4122 2.13703 31.9999 1.7868 31.9999 1.06853C31.9999 0.350261 31.4122 3.05176e-05 30.6939 3.05176e-05H1.96317C1.2449 3.05176e-05 0.657227 0.350261 0.657227 1.06853C0.657227 1.7868 1.2449 2.13703 1.96317 2.13703ZM30.6939 21.37H1.96317C1.2449 21.37 0.657227 21.4828 0.657227 22.2011C0.657227 22.9193 1.2449 23.507 1.96317 23.507H30.6939C31.4122 23.507 31.9999 23.1568 31.9999 22.4385C31.9999 21.7072 31.4122 21.37 30.6939 21.37ZM30.6939 10.685H1.96317C1.2449 10.685 0.657227 11.0353 0.657227 11.7535C0.657227 12.4718 1.2449 12.822 1.96317 12.822H30.6939C31.4122 12.822 31.9999 12.4718 31.9999 11.7535C31.9999 11.0222 31.4122 10.685 30.6939 10.685Z" fill="#1C1C1C"></path>
+            </svg>
+            </button>
+
+            <ul id="lista_suspensa">
+                <li><a href="index.html" class="list">EMPENHOS</a>
+                <li><a href="tutorial.html" class="list">TUTORIAL</a>
+                <li><a href="#contact" class="list">CONTATOS</a>
+            </ul>
+-->     
+        </nav>
+    </header>
+    
+    <main>  
+      <div id="buscador">
+            <p id="titulo"><b>CONSULTAR SITUAÇÃO DE AUXÍLIO FINANCEIRO </b> 
+        </p>
+            <br>
+            <picture>
+            <source media="(max-width:750px)" srcset="https://github.com/RenataVerasVenturim/Interface_usuario/blob/main/iconep.jpg?raw=true" type="image/jpg">
+            <source media="(max-width:1050px)" srcset="https://github.com/RenataVerasVenturim/Interface_usuario/blob/main/iconep.jpg?raw=true" type="image/jpg">                
+            <img src="https://github.com/RenataVerasVenturim/Interface_usuario/blob/main/iconep.jpg?raw=true" alt="buscador de empenho">         
+            </picture>      
+        <br>
+        <br>
+        
+          <label for= "Campo1">Nome do beneficiário:</label>
+          <br>
+          <input id="Campo1" type="text" placeholder="Digite aqui o nome completo" required>
+
+          <p><button id = "btnpesquisar">CONSULTAR</button></p>
+          
+          <div id="content">
+            <ol class="progress-bar">
+              <li class="is-active"><span>Em <br>análise</span></li>  
+              <li class="is-active"><span>Doc. deferida</span></li>
+              <li class="is-active"><span>Pago</span></li>
+              <li class="is-active"><span>Prestação <br>de contas</span></li>  
+            </ol>
+          </div>
+          <div id="resultadoCriterioPesquisa">
+              <label id = "Label2">Resultado:</label>
+                <div class="position-relative">
+                  <textarea id="Campo2" type="text" disabled="" style="width: 90%; height: 340px;"></textarea>
+                  <button id="btn-copiar" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-copy" viewBox="0 0 16 16">
+                      <path fill-rule="evenodd" d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"/>
+                    </svg>
+                  </button>
+                </div>
+          </div>
+          <!--<button id="btn-copiar">copiar</button>-->
+
+        <div id="feedback-section">
+          <p>Tem sugestões de melhorias? <a href="https://docs.google.com/forms/d/e/1FAIpQLSddRa0xSzW08f0NL2Zq-YHutVS_hKgU-wR4ONYGtLvCo9hEig/viewform?usp=sf_link" target="_blank" id="feedback-link">Clique aqui</a> para nos dar seu feedback.</p>
+        </div>
+
+        <div id="versao">
+          <i>Versão Beta</i>
+        </div>
+        
+      </div> 
+      <div id="chat-bubble" class="chat-bubble" style="bottom: 33px;right: 70px;">
+        <p style="margin-bottom: 12px;margin-top: -3px;">Olá! Como posso ajudar você hoje?</p>
+      </div>
+      
+      <div id="chat-icon">
+      <span id="AbrirChatbox">&#128172;</span>
+      </div>
+      <div id="chat-container"><img src="https://github.com/RenataVerasVenturim/AppScript_to_find_values_in_Sheets_and_chatbot/blob/main/uni.png?raw=true"><!--🟢ChatBot-->
+      <div id="chat-messages"></div>
+        <select id="user-input">
+          <option value="" disabled selected>Escolha uma opção...</option>
+           <option value="Como verifico a situação do meu auxílio financeiro?">Como verifico a situação do meu auxílio financeiro?</option>
+           <option value="Meu pedido de auxílio foi recebido?">Meu pedido de auxílio foi recebido?</option>
+           <option value="Quando irei receber o pagamento do auxílio?">Quando irei receber o pagamento do auxílio?</option>
+           <option value="Quais são as etapas do pedido de auxílio financeiro?">Quais são as etapas do pedido de auxílio financeiro?</option>
+           <option value="Quando devo fazer a prestação de contas do auxílio financeiro ao estudante?">Quando devo fazer a prestação de contas do auxílio financeiro ao estudante?</option>
+           <option value="Quais documentos são necessários na prestação de contas do auxílio financeiro ao estudante?">Quais documentos são necessários na prestação de contas do auxílio financeiro ao estudante?</option>
+           <option value="Qual o valor do auxílio financeiro ao estudante?">Qual o valor do auxílio financeiro ao estudante?</option>
+           <option value="Preciso entender melhor sobre auxílio financeiro ao estudante">Preciso entender melhor sobre auxílio financeiro ao estudante</option>
+           <option value="Quais documentos preciso para solicitar o auxílio financeiro ao estudante?">Quais documentos preciso para solicitar o auxílio financeiro ao estudante?</option>
+           <option value="Não encontrei minha dúvida aqui">Não encontrei minha dúvida aqui</option>
+           <option value="Obrigado(a). Até logo!">Obrigado(a). Até logo!</option>
+
+           <option value="Qual o valor do auxílio financeiro ao pesquisador?">Qual o valor do auxílio financeiro ao pesquisador?</option>
+          <option value="Quem pode solicitar auxílio financeiro ao pesquisador?">Quem pode solicitar auxílio financeiro ao pesquisador?</option>
+          <option value="O que o auxílio financeiro ao pesquisador cobre?">O que o auxílio financeiro ao pesquisador cobre?</option>
+          <option value="Como solicitar o auxílio financeiro ao pesquisador?">Como solicitar o auxílio financeiro ao pesquisador?</option>
+          <option value="Como receberei o pagamento do auxílio financeiro ao pesquisador?">Como receberei o pagamento do auxílio financeiro ao pesquisador?</option>
+          <option value="Quando devo fazer a prestação de contas do auxílio financeiro ao pesquisador?">Quando devo fazer a prestação de contas do auxílio financeiro ao pesquisador?</option>
+          <option value="Quais documentos são necessários para a prestação de contas do aux. financeiro ao pesquisador?">Quais documentos são necessários para a prestação de contas do aux. financeiro ao pesquisador?</option>
+          <option value="O que devo fazer se não utilizar todo o recurso do aux. financeiro?">O que devo fazer se não utilizar todo o recurso do aux. financeiro?</option>
+          <option value="Como emitir GRU de devolução dos recursos?">Como emitir GRU de devolução dos recursos?</option>
+        </select>
+        <button id="send-button">Enviar</button>
+        <button id="FecharChatboxButton" onclick="FecharChatBox()">Fechar</button>
+  
+      </div>
+
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script> 
+      
+         <?!=Chamar("Form-js1")?>     
+      <script>
+      let InputPrincipal = document.getElementById("Campo1");
+
+      InputPrincipal.addEventListener("input", ExcluirXSS);
+
+      function ExcluirXSS() {
+        InputPrincipal.value = InputPrincipal.value.replace(/[^\wÀ-ú\s]/gi, "");
+      }
+
+      </script>
+      
+    </main>
+
+<footer>
+    <p>&copy; 2023 Universidade Federal Fluminense. Todos os direitos reservados.</p>
+    <br><p>PROPPI – Pró-Reitoria de Pesquisa, Pós-Graduação e Inovação<p>
+      <p>DIVISÃO FINANCEIRA, CONTÁBIL E DE PATRIMÔNIO (DFCP)</p>
+
+    <br>
+    <p>Endereço:Rua Miguel de Frias, 9, 3º andar, sala 310, Icaraí, Niterói – RJ. CEP: 24220-900</p>
+    <br> 
+    <p id="politicaPrivacidade"> <a href ="https://script.google.com/a/macros/id.uff.br/s/AKfycbzg9uTKEKfLl1_XSFKiWX9SRAPqHJVy_rsODXxbx0zuZIfJsxbfPjoo4mALy7UtBOqi/exec">Política de Privacidade</a>
+            
+    <p id="contact">Contato: compras.proppi@id.uff.br</p>
+    <br>
+    <p>Os dados exibidos nesta página são acessíveis de acordo com a Lei Geral de Proteção de Dados (LGPD). Tratam-se de informações necessárias à execução de políticas públicas previstas em leis e regulamentos, respaldadas em contratos, convênios ou instrumentos congêneres. A finalidade é fornecer informações aos beneficiários.</p>
+  
+</footer>
+
+</body>
+</html>
