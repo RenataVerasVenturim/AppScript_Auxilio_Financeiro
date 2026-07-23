@@ -1,0 +1,245 @@
+<!--
+  Direitos Autorais (c) 2023 Renata Veras Venturim
+
+  Licença MIT
+
+  A permissão é concedida, gratuitamente, a qualquer pessoa que obtenha uma cópia
+  deste software e dos arquivos de documentação associados (o "Software"), para negociar
+  no Software sem restrições, incluindo, sem limitação, os direitos de uso, cópia,
+  modificação, fusão, publicação, distribuição, sublicenciamento e/ou venda de cópias do Software,
+  e de permitir que as pessoas a quem o Software é fornecido o façam, sujeitas às seguintes condições:
+
+  O aviso de direitos autorais acima e este aviso de permissão devem ser incluídos em todas as cópias
+  ou partes substanciais do Software.
+
+  **Atribution Clause:**
+  Os usuários deste software são obrigados a manter os créditos originais e as atribuições do projeto
+  em quaisquer cópias ou derivações do Software.
+
+  O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU IMPLÍCITA,
+  INCLUINDO, MAS NÃO SE LIMITANDO ÀS GARANTIAS DE COMERCIALIZAÇÃO, ADEQUAÇÃO A UM PROPÓSITO ESPECÍFICO
+  E NÃO VIOLAÇÃO. EM NENHUM CASO OS AUTORES OU DETENTORES DOS DIREITOS AUTORAIS SERÃO RESPONSÁVEIS
+  POR QUALQUER REIVINDICAÇÃO, DANOS OU OUTRAS RESPONSABILIDADES, SEJA EM AÇÃO DE CONTRATO, DELITO
+  OU DE OUTRA FORMA, DECORRENTES DE, OU EM CONEXÃO COM O SOFTWARE OU O USO OU OUTRAS NEGOCIAÇÕES NO PROGRAMAS.
+-->
+
+<script>
+
+  function caixaMsgbox(m){
+  
+     var Largura = window.innerWidth;
+     var Altura = window.innerHeight;
+     
+     var Objetos = document.getElementById("Componentes");
+     var Caixa = document.getElementById("CaixaMensagem");
+     
+     Objetos.style.display = "block";
+     Objetos.style.heigth = Altura+ "px";
+     
+     Caixa.style.left = (Largura/2) - (550 * .5)+"px";
+     Caixa.style.top = "70px";
+     Caixa.style.display = "block";        
+  
+    document.getElementById("TituloMsg").innerHTML = "AVISO"; 
+    document.getElementById("CorpoMsg").innerHTML = m;
+    document.getElementById("RodapeMsg").innerHTML = '<button class = "orange" onclick= " Fechar()"> <b> <font color= "black" size = "5">Fechar</font></b></button>';
+  
+  }
+  
+  function Fechar(){
+  document.getElementById("CaixaMensagem").style.display = "none";
+  document.getElementById("Componentes").style.display = "none";
+  }
+  
+  
+ var botaoPesquisar = document.getElementById("btnpesquisar");
+  botaoPesquisar.addEventListener("click", Pesquisar);
+
+  function iniciarCarregamento() {
+    botaoPesquisar.disabled = true;
+    botaoPesquisar.textContent = "Carregando...";
+    botaoPesquisar.style.background = "gray";
+  }
+
+  function finalizarCarregamento() {
+    botaoPesquisar.disabled = false;
+    botaoPesquisar.textContent = "CONSULTAR";
+    botaoPesquisar.style.background = "#E89107";
+  }
+
+function Pesquisar() {
+  iniciarCarregamento();
+  
+  var criteriopesquisa = document.getElementById("Campo1").value.replace(/[^\wÀ-ú\s]/gi, "").trim();
+  if (criteriopesquisa.length > 100){
+    caixaMsgbox("Nome muito extenso - inválido.");
+    finalizarCarregamento();
+    return false;
+  }
+
+  if (criteriopesquisa.trim().length == 0) {
+    caixaMsgbox("Campo vazio. Preencha o nome do beneficiário"); 
+    finalizarCarregamento();
+    return false;
+  }
+
+  // Passa criteriopesquisa como argumento para Carregar
+  
+  google.script.run
+.withSuccessHandler(function(resultados) {
+  console.log("RETORNO DO SERVIDOR:");
+  console.log(resultados);
+
+  Carregar(resultados, criteriopesquisa);
+})
+    .withFailureHandler(function(erro) {
+      // Exibe o erro do servidor usando sua caixa de mensagem customizada
+      caixaMsgbox(erro.message);
+      finalizarCarregamento();
+    })
+    .PesquisarDados(criteriopesquisa);
+}
+
+function Carregar(resultados, criteriopesquisa) {
+  var campoResultado = document.getElementById("Campo2");
+  campoResultado.value = "";
+
+  if (resultados.length > 0 && resultados[0] !== "Não encontrado!") {
+    for (var i = 0; i < resultados.length; i++) {
+      campoResultado.value += "STATUS:" + resultados[i].Campo5 + "\nNOME:" + resultados[i].Campo2 + "\nPROCESSO:" + resultados[i].Campo3 + "\nINICIO EVENTO:" + resultados[i].Campo11 + "\nDIÁRIAS: R$" + resultados[i].Campo8 + "\nPASSAGENS: R$" + resultados[i].Campo9 + "\nTAXA DE INSCRIÇÃO: R$" + resultados[i].Campo10 + "\nVALOR TOTAL: R$" + resultados[i].Campo4 + "\nORDEM BANCÁRIA:" + resultados[i].Campo6 + "\nDATA DE PAGAMENTO:" + resultados[i].Campo7 + "\n\n" + "Observação: O prazo entre 'em análise' e 'Pago' é de 30 dias corridos.\n\n";
+      
+    }
+  } else {
+    campoResultado.value = "Não consta em nossa base de dados. Verifique se o nome digitado está idêntico ao enviado na solicitação da Coordenação via processo SEI. Solicitamos que contacte a Coordenação do curso para verificar se os mesmos já encaminharam seu pedido à PROPPI, pois o mesmo pode estar em análise para inclusão no sistema , ou ainda não foi enviado.";
+  }
+
+  finalizarCarregamento();
+}
+
+var botaoCopiar = document.getElementById('btn-copiar');
+
+// Armazene o conteúdo original do botão, incluindo o SVG
+var conteudoOriginal = botaoCopiar.innerHTML;
+
+document.getElementById("btn-copiar").addEventListener("click", function() {
+    var textarea = document.getElementById("Campo2");
+    
+    // Habilita temporariamente o campo para selecionar o texto
+    textarea.disabled = false;
+    textarea.select();
+    textarea.setSelectionRange(0, 99999); // Para dispositivos móveis
+    
+    // Copia o conteúdo selecionado
+    document.execCommand("copy");
+    
+    // Desabilita novamente o campo
+    textarea.disabled = true;
+
+    // Altera o conteúdo do botão para "Copiado!"
+    botaoCopiar.innerHTML = 'Copiado!';
+    botaoCopiar.style.background = 'gray';
+    
+    // Reverte o conteúdo do botão após 4 segundos
+    setTimeout(function() {
+        botaoCopiar.innerHTML = conteudoOriginal;
+        botaoCopiar.style.background = ''; // remove a cor de fundo definida
+    }, 4000);
+});
+
+
+  
+
+  // Event listener para chamar a função exibirChatbox quando necessário
+  var chatboxButton = document.getElementById("AbrirChatbox");
+  chatboxButton.addEventListener("click", function() {
+    exibirChatbox();
+  });
+
+// Função para exibir o chatbox
+function exibirChatbox() {
+    var Objetos = document.getElementById("chat-container");
+
+    Objetos.style.display = "block";
+    Objetos.style.height = "350px";
+    Objetos.style.width = "300px"; 
+  }
+    
+ function FecharChatBox() {
+  var chatContainer = document.getElementById("chat-container");
+  var chatIcon = document.getElementById("chat-icon");
+  chatContainer.style.display = "none";
+  chatIcon.style.display = "flex"; 
+}
+
+const chatMessages = document.getElementById('chat-messages');
+const userInput = document.getElementById('user-input');
+const sendButton = document.getElementById('send-button');
+const chatIcon = document.getElementById('chat-icon');
+const chatContainer = document.getElementById('chat-container');
+
+const responses = {
+  'Como verifico a situação do meu auxílio financeiro?': 'Olá! Estou aqui para te ajudar, está bem? Você deve inserir, no campo "Nome do beneficiário", seu nome completo (pode ser com letras maiúsculas ou minúsculas) respeitando a acentuação e sem abreviações. Após isso, clique em "CONSULTAR" e aguarde o resultado aparecer!',
+  'Meu pedido de auxílio foi recebido?': 'Não se preocupe. Se seu curso abriu o pedido no SEI e já encaminhou para DCO/CAF/PROPPI, ele já está conosco em análise. Insira o nome no buscador exatamente como consta no formulário e clique em "CONSULTAR". Caso conste "Não consta em nossa base de dados", significa que o pedido não foi enviado da Coordenação à PROPPI ainda, ou o nome digitado não confere com o informado pela Coordenação ou ainda está em análise. Sugerimos que entre em contato com sua Coordenação de curso.',
+  'Quando irei receber o pagamento do auxílio?': 'Entendo que esse é um ponto importante. Se o seu pedido já está na fase de "documentação deferida", isso significa que a próxima etapa será o pagamento. Informamos que iremos realizar o pagamento o mais rápido possível e que a média de tempo entre solicitação e pagamento é de 30 dias corridos. Por isso, pedimos que acompanhe nesse app web a situação e o andamento do pedido neste período.',
+  'Quais são as etapas do pedido de auxílio financeiro?': 'Após o deferimento da Coordenação e envio dos documentos, as etapas são: "Em análise", "Documentação deferida", "Pago", "Prestação de contas finalizada".',
+  'Quando devo fazer a prestação de contas do auxílio financeiro ao estudante?': 'Ótima pergunta! Conforme a o art 9º da IN 03 de 11 de maio de 2015, "Ao término do evento, no prazo máximo de 5 (cinco) dias, o estudante deverá prestar contas ao Curso (...) §1º A prestação de contas deve ser aprovada pelo coordenador do curso e encaminhada à PROPPI no prazo máximo de 10 dias contados a partir do término do evento."',
+  'Quais documentos são necessários na prestação de contas do auxílio financeiro ao estudante?': 'É ótimo que você esteja buscando essa informação! Conforme o art 9º da IN 03 de 11 de maio de 2015, "certificado ou declaração de participação no evento e ou atividades acadêmicas; relatório de viagem com os tickets de embarque e desembarque e comprovante de pagamento da taxa de inscrição ou publicação."',
+  'Qual o valor do auxílio financeiro ao estudante?': 'Sei que esse ponto é importante. O auxílio financeiro pode cobrir: passagens, diárias e taxa de inscrição. O valor das diárias depende do destino, variando de USD 180-370 para exterior, R$320,00 no Brasil e USD 260,00 proveniente do exterior para o Brasil. É importante mencionar que você pode conferir os valores atualizados seguindo a tabela da Portaria 132/2016. Além disso, "O valor do auxílio financeiro para o custeio de despesas com hospedagem, alimentação e locomoção urbana não poderá ser superior à quantia equivalente em diárias estabelecido para o cargo de nível superior(...)" (§2º do art 4º da IN 03 de 11 de maio de 2015). <a href="https://www.gov.br/capes/pt-br/centrais-de-conteudo/05092016-portaria-n-132-de-18-de-agosto-de-2016-pdf/@@download/file" target="_blank">Ver Portaria</a>',
+  'Preciso entender melhor sobre auxílio financeiro ao estudante': 'Perfeito! Admiramos sua iniciativa em buscar maiores informações sobre auxílio financeiro. Atualmente, as instruções gerais constam na IN 03 de 11 de maio de 2015: <a href="http://www.compras.uff.br/sites/default/files/formularios/instrucao_de_servico.pdf" target="_blank">Clique aqui para acessar</a>',
+  'Quais documentos preciso para solicitar o auxílio financeiro ao estudante?': 'Ótima pergunta! Quando for solicitar o auxílio financeiro, a coordenação deverá encaminhar em até 15 dias úteis antes do evento: requerimento específico (no SEI, "FORM. DE AUXÍLIO FINANCEIRO AO ESTUDANTE PROPPI"); declaração de inscrição ou matrícula; folder do evento; carta de aceite do trabalho; documento oficial sobre valores das taxas de inscrição e/ou publicação; informação do local onde será realizada a atividade acadêmica; solicitação de passagens contendo a pesquisa de preço. Se for trabalho de campo, você pode ignorar o folder do evento e taxa de inscrição, e é importante incluir a "DECLARAÇÃO DO ORIENTADOR - AUX FINANCEIRO PROPPI".',
+  'Não encontrei minha dúvida aqui': 'Lamentamos por isso. Informamos que estamos em processo de desenvolvimento e, à medida que verificarmos novas demandas recorrentes, iremos implementar em nosso chatBot. Solicitamos que encaminhe sua dúvida para nosso e-mail: compras.proppi@id.uff.br com o assunto: "Dúvida sobre auxílio financeiro - (TEMA_DA_DÚVIDA)"',
+  'Obrigado(a). Até logo!': 'Até logo! Qualquer dúvida, estou aqui.',
+  
+  'Qual o valor do auxílio financeiro ao pesquisador?': 'Sei que esse ponto é importante. Este auxílio financeiro pode cobrir: aquisição de material de consumo, manutenção de equipamentos científico-tecnológicos, apoio à organização de eventos na UFF, participação em eventos científicos, trabalho de campo no país e outras atividades acadêmicas. Em caso de diárias, depende do destino, variando de USD 180-370 para exterior, R$320,00 no Brasil e USD 260,00 proveniente do exterior para o Brasil. É importante mencionar que você pode conferir os valores atualizados seguindo a tabela da Portaria 132/2016." (§2º do art 4º da IN 03 de 11 de maio de 2015). <a href="https://www.gov.br/capes/pt-br/centrais-de-conteudo/05092016-portaria-n-132-de-18-de-agosto-de-2016-pdf/@@download/file" target="_blank">Ver Portaria</a>',
+  'Quando devo fazer a prestação de contas do auxílio financeiro ao pesquisador?': 'Ótima pergunta! Conforme o §2 do art 5º da IN PROPPI/UFF Nº 7, DE 08 DE MAIO DE 2024, "O pesquisador deverá entregar a prestação de contas à Coordenação do Programa, a quem cabe aprová-la e inseri-la no processo do SEI até o mês de novembro do ano de concessão do auxílio". (IN PROPPI/UFF Nº 7, DE 08 DE MAIO DE 2024). <a href="https://boletimdeservico.uff.br/wp-content/uploads/sites/620/2024/05/68-24.pdf" target="_blank">Ver Instrução normativa</a>',
+  'Quem pode solicitar auxílio financeiro ao pesquisador?': 'Pesquisadores em estágio Pós-doutoral com vínculo ativo em algum dos Programas de Pós-graduação Stricto Sensu da UFF, desde que: não tenha pendências na prestação de contas de auxílio financeiro de anos anteriores; esteja devidamente cadastrado no Módulo de Pesquisadores do SISPÓS; apresente os documentos listados na Base de Conhecimento do SEI (processo "Empenho e Pagamento de Auxílio Financeiro ao Pesquisador - PROAP").(IN PROPPI/UFF Nº 7, DE 08 DE MAIO DE 2024). <a href="https://boletimdeservico.uff.br/wp-content/uploads/sites/620/2024/05/68-24.pdf" target="_blank">Ver Instrução normativa</a>',
+  'O que o auxílio financeiro ao pesquisador cobre?': 'Aquisição de material de consumo, manutenção de equipamentos científico-tecnológicos (manutenção de equipamento para a realização de pesquisas), apoio à organização de eventos na UFF, participação em eventos científicos (taxa de inscrição para eventos e publicações de artigos nacionais e/ou internacionais), trabalho de campo no país e outras atividades acadêmicas (passagens aéreas, terrestres e diárias (para hospedagem/alimentação e locomoção urbana)).(IN PROPPI/UFF Nº 7, DE 08 DE MAIO DE 2024). <a href="https://boletimdeservico.uff.br/wp-content/uploads/sites/620/2024/05/68-24.pdf" target="_blank">Ver Instrução normativa</a>',
+  'Como solicitar o auxílio financeiro ao pesquisador?': 'O Pesquisador deverá solicitar o recurso à Coordenação do seu Programa de Pós-graduação, apresentando o respectivo plano de aplicação. A Coordenação do programa deverá aprovar o plano de aplicação e abrir o processo no Sistema Eletrônico de Informação (SEI), do tipo "Orçamento e Finanças: Empenho e Pagamento de Auxílio Financeiro ao Pesquisador (PROPPI)".(IN PROPPI/UFF Nº 7, DE 08 DE MAIO DE 2024). <a href="https://boletimdeservico.uff.br/wp-content/uploads/sites/620/2024/05/68-24.pdf" target="_blank">Ver Instrução normativa</a>',
+  'Como receberei o pagamento do auxílio financeiro ao pesquisador?': 'O pagamento será feito através de depósito bancário na sua conta corrente, logo após o repasse do recurso pela CAPES.(IN PROPPI/UFF Nº 7, DE 08 DE MAIO DE 2024). <a href="https://boletimdeservico.uff.br/wp-content/uploads/sites/620/2024/05/68-24.pdf" target="_blank">Ver Instrução normativa</a>',
+  'Quais documentos são necessários para a prestação de contas do aux. financeiro ao pesquisador?': 'Originais e cópias dos comprovantes das despesas efetuadas (1ª via da Nota Fiscal, Faturas, Recibos, Relatório de viagem, bilhetes de passagens (ida e volta) ou canhotos de embarque); cópia do certificado de participação no evento, ou declaração oficial de que o pesquisador participou do evento, trabalho de campo ou visita para contribuição científico-tecnológica ao projeto. Toda Nota Fiscal, Fatura ou Recibo deverá ser emitida em nome do pesquisador e por ele atestada.(IN PROPPI/UFF Nº 7, DE 08 DE MAIO DE 2024). <a href="https://boletimdeservico.uff.br/wp-content/uploads/sites/620/2024/05/68-24.pdf" target="_blank">Ver Instrução normativa</a>',
+  'O que devo fazer se não utilizar todo o recurso do aux. financeiro?': 'No caso de recursos não utilizados, a devolução será feita através de GRU (Guia de Recolhimento da União), conforme instruções disponíveis na Gerência Plena Financeira da PROPPI. O comprovante GRU deverá ser anexado à prestação de contas.(IN PROPPI/UFF Nº 7, DE 08 DE MAIO DE 2024). <a href="https://boletimdeservico.uff.br/wp-content/uploads/sites/620/2024/05/68-24.pdf" target="_blank">Ver Instrução normativa</a>',
+  'Como emitir GRU de devolução dos recursos?': 'Acessar <a href="https://pagtesouro.tesouro.gov.br/portal-gru/#/emissao-gru" target="_blank">este SITE</a>, preencher: Unidade gestora arrecadadora: 153248, Código de recolhimento: 68888-6, Número de referência: 8108, Competência: mês da devolução (Ex. 06/2022), Vencimento: Informar dia/mês/ano, CPF: Informar CPF do contribuinte, Nome: Informar nome completo, Valor principal: informar valor total a ser devolvido, Emitir GRU'
+};
+
+chatIcon.addEventListener('click', () => {
+  chatContainer.style.display = 'block';
+  chatIcon.style.display = 'none';
+});
+
+sendButton.addEventListener('click', () => {
+  const userMessage = userInput.options[userInput.selectedIndex].value;
+  if (!userMessage) return;
+
+  appendMessage('Você', userMessage);
+  const response = responses[userMessage] || 'Desculpe, não entendi.';
+
+  setTimeout(() => {
+    appendMessage('Uni', response);
+  }, 500);
+
+  userInput.selectedIndex = 0; // volta para o prompt padrão
+});
+
+function appendMessage(sender, message) {
+  const messageDiv = document.createElement('div');
+  messageDiv.className = 'message';
+  messageDiv.textContent = sender + ': ' + message;
+  chatMessages.appendChild(messageDiv);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+  document.addEventListener('DOMContentLoaded', function() {
+    // Obtém o balão de conversa
+    const chatBubble = document.getElementById('chat-bubble');
+    
+    // Exibe o balão de conversa
+    chatBubble.style.display = 'block';
+    
+    // Após 3 segundos, oculta o balão de conversa
+    setTimeout(() => {
+      chatBubble.style.opacity = '0'; // Transição suave
+      setTimeout(() => {
+        chatBubble.style.display = 'none'; // Remove o balão de conversa completamente após a transição
+      }, 500); // Tempo da transição
+    }, 3000); // Tempo em milissegundos
+  });
+  </script>
