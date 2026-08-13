@@ -59,7 +59,7 @@ const cache = CacheService.getScriptCache();
 const key = 'req_' + userEmail;
 const count = parseInt(cache.get(key) || 0);
 
-if (count >= 45) { // max 5 requisições em X minutos
+if (count >= 5) { // max 5 requisições em X minutos
 throw new Error("Você excedeu o limite de requisições. Tente novamente mais tarde.");
 }
 
@@ -111,25 +111,25 @@ var idxTaxa = colunaPorNome('Taxa de inscrição');
 var idxDataSolic = colunaPorNome('DATA DA SOLICITAÇÃO');
 
 // TESTE
-  Logger.log("Última coluna: " + guiadados.getLastColumn());
-  Logger.log("Índice DATA SOLIC: " + idxDataSolic);
-  Logger.log("Número de colunas lidas: " + dados[0].length);
+//Logger.log("Última coluna: " + guiadados.getLastColumn());
+//Logger.log("Índice DATA SOLIC: " + idxDataSolic);
+//Logger.log("Número de colunas lidas: " + dados[0].length);
 
-  Logger.log("Última coluna: " + guiadados.getLastColumn());
-Logger.log("Número de colunas lidas: " + dados[0].length);
+//Logger.log("Última coluna: " + guiadados.getLastColumn());
+//Logger.log("Número de colunas lidas: " + dados[0].length);
 
-Logger.log("idxNome: " + idxNome);
-Logger.log("idxSei: " + idxSei);
-Logger.log("idxValor: " + idxValor);
-Logger.log("idxStatus: " + idxStatus);
-Logger.log("idxOB: " + idxOB);
-Logger.log("idxDataOB: " + idxDataOB);
-Logger.log("idxDiarias: " + idxDiarias);
-Logger.log("idxPassagens: " + idxPassagens);
-Logger.log("idxTaxa: " + idxTaxa);
-Logger.log("idxDataSolic: " + idxDataSolic);
+//Logger.log("idxNome: " + idxNome);
+//Logger.log("idxSei: " + idxSei);
+//Logger.log("idxValor: " + idxValor);
+//Logger.log("idxStatus: " + idxStatus);
+//Logger.log("idxOB: " + idxOB);
+//Logger.log("idxDataOB: " + idxDataOB);
+//Logger.log("idxDiarias: " + idxDiarias);
+//Logger.log("idxPassagens: " + idxPassagens);
+//Logger.log("idxTaxa: " + idxTaxa);
+//Logger.log("idxDataSolic: " + idxDataSolic);
 
-Logger.log("Cabeçalho completo: " + JSON.stringify(cabecalho));
+//Logger.log("Cabeçalho completo: " + JSON.stringify(cabecalho));
   
 var resultados = [];
 
