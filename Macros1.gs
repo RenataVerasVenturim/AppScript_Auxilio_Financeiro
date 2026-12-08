@@ -45,50 +45,64 @@ return SpreadsheetApp.openByUrl(url);
 
 //checar usuário------------------------
 function checkUsuarioUFF() {
-const user = Session.getEffectiveUser().getEmail();
-if (!user || !/@id.uff.br$/.test(user)) {
+const user = Session.getActiveUser().getEmail();
+if (!user || !/^[^@\s]+@(?:[a-z0-9-]+\.)+uff\.br$/i.test(user.trim())) {
 throw new Error("Acesso restrito");
 }
-return user;
+return user.trim().toLowerCase();
 }
 
 //-----limit rating
-
 function checkRateLimit(userEmail) {
-const cache = CacheService.getScriptCache();
-const key = 'req_' + userEmail;
-const count = parseInt(cache.get(key) || 0);
+  const lock = LockService.getScriptLock();
 
-if (count >= 5) { // max 5 requisições em X minutos
-throw new Error("Você excedeu o limite de requisições. Tente novamente mais tarde.");
+  if (!lock.tryLock(10000)) {
+    throw new Error("Não foi possível validar o limite de consultas. Tente novamente.");
+  }
+
+  try {
+    const cache = CacheService.getScriptCache();
+    const key = 'req_' + userEmail;
+    const count = parseInt(cache.get(key) || 0, 10);
+
+    if (count >= 5) {
+      throw new Error("Você excedeu o limite de requisições. Tente novamente mais tarde.");
+    }
+
+    cache.put(key, (count + 1).toString(), 600);
+
+  } finally {
+    lock.releaseLock();
+  }
 }
-
-cache.put(key, (count + 1).toString(), 1800); // expira em 1800s = 30 min
-}
-
 //---------------------------------
 // Função principal de pesquisa
 function PesquisarDados(criteriopesquisa) {
-  // Cabeçalho lido uma única vez com base na URL segura
-//var cabecalho = (getSpreadsheet().getSheetByName(nomeguia).getRange('A:AJ').getValues())[0];
-var guia = getSpreadsheet().getSheetByName(nomeguia);
 
-var cabecalho = guia.getRange(1, 1, 1, guia.getLastColumn()).getValues()[0];
-// Função para encontrar o índice de uma coluna pelo nome
-function colunaPorNome(nomeColuna) {
-for (var i = 0; i < cabecalho.length; i++) {
-if (nomeColuna === cabecalho[i]) {
-return i;
-}
-}
-return -1;
-}
-const user = checkUsuarioUFF();
-checkUsuarioUFF() ;
-checkRateLimit(user);
+  // 1. Validar o usuário antes de acessar a planilha
+  const user = checkUsuarioUFF();
 
-var planilha = getSpreadsheet();
-var guiadados = planilha.getSheetByName(nomeguia);
+  // 2. Aplicar limite de consultas
+  checkRateLimit(user);
+
+  // 3. Acessar a planilha somente após as verificações
+  var planilha = getSpreadsheet();
+  var guia = planilha.getSheetByName(nomeguia);
+
+  if (!guia) {
+    throw new Error("A guia '" + nomeguia + "' não foi encontrada.");
+  }
+
+  var cabecalho = guia.getRange(1, 1, 1, guia.getLastColumn()).getValues()[0];
+
+  function colunaPorNome(nomeColuna) {
+    for (var i = 0; i < cabecalho.length; i++) {
+      if (nomeColuna === cabecalho[i]) return i;
+    }
+    return -1;
+  }
+
+  var guiadados = guia;
 //var dados = guiadados.getRange(2, 1, guiadados.getLastRow() - 1, 36).getValues();
 var dados = guiadados.getRange(  2,  1,  guiadados.getLastRow() - 1,  guiadados.getLastColumn()).getValues();
 // Sanitização do input: remove símbolos indesejados, mantém letras, números e espaços

@@ -24,30 +24,33 @@
 */
 
 function doGet(e) {
-  const user = Session.getActiveUser().getEmail();
-  // verificação de retorno de e mail login apenas uff -> return HtmlService.createHtmlOutput("Usuário logado: " + user);
+const user = Session.getActiveUser().getEmail();
+// verificação de retorno de e mail login apenas uff -> return HtmlService.createHtmlOutput("Usuário logado: " + user);
 
-  /* if (!user || !/@id\.uff\.br$/.test(user)) {
-    return HtmlService.createHtmlOutput("Acesso restrito. Faça login com sua conta institucional.");
-  }*/
-  if (!user || !/.uff\.br$/.test(user)) {
-    
-  return HtmlService.createHtmlOutput("Acesso restrito. Faça login com sua conta institucional.");
+/* if (!user || !/@id.uff.br$/.test(user)) {
+return HtmlService.createHtmlOutput("Acesso restrito. Faça login com sua conta institucional.");
+}*/
+const emailInstitucional = /^[^@\s]+@(?:[a-z0-9-]+\.)+uff\.br$/i;
+
+if (!user || !emailInstitucional.test(user.trim())) {
+  return HtmlService.createHtmlOutput(
+    "Acesso restrito. Faça login com sua conta institucional."
+  );
 }
 
-  const template = HtmlService.createTemplateFromFile("Principal1");
-  return template.evaluate()
-    .setTitle("UFF")
-    .setSandboxMode(HtmlService.SandboxMode.IFRAME)
-    .addMetaTag("viewport", "width=device-width,initial-scale=1");
+const template = HtmlService.createTemplateFromFile("Principal1");
+return template.evaluate()
+.setTitle("UFF")
+.setSandboxMode(HtmlService.SandboxMode.IFRAME)
+.addMetaTag("viewport", "width=device-width,initial-scale=1");
 }
 
 function Chamar(Arquivo){
 
-  return HtmlService.createHtmlOutputFromFile(Arquivo).getContent();
+return HtmlService.createHtmlOutputFromFile(Arquivo).getContent();
 }
 
 //verificar usuario atual na sessão -teste
 //function getUsuarioAtual() {
-//  return Session.getEffectiveUser().getEmail();
-//}
+// return Session.getEffectiveUser().getEmail();
+//

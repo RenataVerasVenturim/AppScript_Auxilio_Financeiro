@@ -88,7 +88,7 @@ function Pesquisar() {
   google.script.run
 .withSuccessHandler(function(resultados) {
   console.log("RETORNO DO SERVIDOR:");
-  console.log(resultados);
+  console.log(resultados); 
 
   Carregar(resultados, criteriopesquisa);
 })
